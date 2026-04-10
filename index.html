@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HostelBites — Financial Model</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root{
+  --bg:#0e0f11;
+  --surface:#16181c;
+  --surface2:#1e2026;
+  --border:#2a2d35;
+  --orange:#ff6b35;
+  --orange-dim:#ff6b3520;
+  --orange-mid:#ff6b3540;
+  --green:#22c55e;
+  --green-dim:#22c55e18;
+  --red:#ef4444;
+  --red-dim:#ef444418;
+  --blue:#60a5fa;
+  --blue-dim:#60a5fa15;
+  --amber:#f59e0b;
+  --amber-dim:#f59e0b15;
+  --text:#f1f0ee;
+  --muted:#8b8f9a;
+  --muted2:#4a4f5e;
+  --radius:12px;
+  --radius-sm:8px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+
+/* ── HEADER ── */
+header{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;position:sticky;top:0;z-index:100;
+}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo span{color:var(--orange)}
+.badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;background:var(--orange-dim);color:var(--orange);border:1px solid var(--orange-mid)}
+
+/* ── HERO ── */
+.hero{
+  padding:4rem 2rem 2rem;
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;
+}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:1rem}
+.hero-title .accent{color:var(--orange)}
+.hero-desc{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:1.5rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hstat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px}
+.hstat .hl{font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.hstat .hv{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--orange)}
+
+/* ── NAV TABS ── */
+.tabs-wrap{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:90}
+.tabs{display:flex;overflow-x:auto;max-width:1200px;margin:0 auto;padding:0 2rem;gap:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+  white-space:nowrap;padding:14px 18px;font-size:13px;font-weight:500;
+  color:var(--muted);background:transparent;border:none;cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange)}
+.tab-num{display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:50%;font-size:10px;font-weight:600;
+  background:var(--border);color:var(--muted);margin-right:6px}
+.tab-btn.active .tab-num{background:var(--orange-dim);color:var(--orange)}
+
+/* ── MAIN CONTENT ── */
+main{max-width:1200px;margin:0 auto;padding:2rem}
+.section{display:none;animation:fadein .25s ease}
+.section.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.section-header{margin-bottom:1.5rem}
+.section-title{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:.4rem}
+.section-sub{color:var(--muted);font-size:14px}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.card-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:1rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+
+/* ── METRIC CARD ── */
+.metric{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem 1.25rem}
+.metric .ml{font-size:12px;color:var(--muted);margin-bottom:6px}
+.metric .mv{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:700}
+.metric .ms{font-size:11px;color:var(--muted2);margin-top:3px}
+.metric.green .mv{color:var(--green)}
+.metric.orange .mv{color:var(--orange)}
+.metric.blue .mv{color:var(--blue)}
+.metric.amber .mv{color:var(--amber)}
+
+/* ── TABLE ── */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;padding:10px 14px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2)}
+.td-right{text-align:right;font-family:'Syne',sans-serif;font-size:13px;font-weight:600}
+.td-label{color:var(--muted)}
+.tr-total td{background:var(--surface2);font-weight:600}
+.tr-total .td-right{color:var(--orange)}
+
+/* ── SLIDER ── */
+.slider-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.slider-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.slider-label span:first-child{font-size:13px;color:var(--muted)}
+.slider-label .sv{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--orange)}
+input[type=range]{width:100%;height:4px;border-radius:2px;background:var(--border);outline:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--orange);cursor:pointer;box-shadow:0 0 0 3px var(--orange-dim)}
+
+/* ── PILL / BADGE ── */
+.pill{display:inline-block;font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px}
+.pill.green{background:var(--green-dim);color:var(--green)}
+.pill.red{background:var(--red-dim);color:var(--red)}
+.pill.blue{background:var(--blue-dim);color:var(--blue)}
+.pill.amber{background:var(--amber-dim);color:var(--amber)}
+.pill.orange{background:var(--orange-dim);color:var(--orange)}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight{border-left:3px solid var(--orange);background:var(--orange-dim);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;font-size:13px;color:var(--text);line-height:1.7;margin:1rem 0}
+
+/* ── FLOW ── */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:1rem 0}
+.flow-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 16px;font-size:13px;font-weight:500;text-align:center}
+.flow-arrow{color:var(--orange);font-size:20px;font-weight:300}
+
+/* ── BAR ── */
+.bar-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.bar-row .bl{font-size:12px;color:var(--muted);min-width:56px;text-align:right}
+.bar-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:var(--orange);transition:width .6s ease}
+.bar-row .bv{font-size:12px;font-weight:600;min-width:64px;color:var(--text)}
+
+/* ── RISK CARDS ── */
+.risk{border-radius:var(--radius-sm);padding:1rem 1.25rem;margin-bottom:10px;border:1px solid}
+.risk.red{background:var(--red-dim);border-color:#ef444430}
+.risk.amber{background:var(--amber-dim);border-color:#f59e0b30}
+.risk.green{background:var(--green-dim);border-color:#22c55e30}
+.risk .rt{font-size:13px;font-weight:500;margin-bottom:6px}
+.risk.red .rt{color:var(--red)}
+.risk.amber .rt{color:var(--amber)}
+.risk.green .rt{color:var(--green)}
+.risk p{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ── YEAR CARDS ── */
+.year-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:1rem 0}
+.ycard{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;text-align:center;transition:border-color .2s}
+.ycard:hover{border-color:var(--orange)}
+.ycard .yy{font-size:11px;color:var(--muted);margin-bottom:4px}
+.ycard .yn{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text)}
+.ycard .yg{font-size:11px;color:var(--green);margin-top:4px}
+.ycard .yr{font-size:11px;color:var(--orange);margin-top:2px}
+
+/* ── CAPITAL DONUT ── */
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center}
+.cap-legend{list-style:none}
+.cap-legend li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.cap-legend li:last-child{border-bottom:none}
+.cap-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.cap-name{flex:1;color:var(--muted)}
+.cap-val{font-family:'Syne',sans-serif;font-weight:600;font-size:14px}
+.cap-pct{font-size:11px;color:var(--muted2);margin-left:4px}
+canvas{display:block}
+
+/* ── BE VISUAL ── */
+.be-visual{position:relative;background:var(--surface2);border-radius:var(--radius-sm);padding:1.25rem;margin:1rem 0;overflow:hidden}
+.be-axis{display:flex;align-items:flex-end;gap:6px;height:120px;padding:0 8px}
+.be-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.be-bar{border-radius:4px 4px 0 0;width:100%;transition:height .5s ease}
+.be-bar-label{font-size:10px;color:var(--muted);text-align:center}
+.be-line{position:absolute;left:0;right:0;border-top:2px dashed var(--red);display:flex;align-items:center;padding-left:8px}
+.be-line-label{font-size:10px;color:var(--red);background:var(--surface2);padding:0 4px}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:1.5rem 2rem;text-align:center;font-size:12px;color:var(--muted);max-width:1200px;margin:2rem auto 0}
+
+/* ── PRINT ── */
+@media print{
+  header,footer,.tabs-wrap,.slider-section input{display:none}
+  .section{display:block !important}
+  body{background:white;color:black}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .year-cards{grid-template-columns:repeat(3,1fr)}
+  .cap-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .grid-2{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
+  .year-cards{grid-template-columns:repeat(2,1fr)}
+  main{padding:1rem}
+  header{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🍔</div>
+    Hostel<span>Bites</span>
+  </div>
+  <div class="badge">Financial Model · FY2025–29</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-title">Late-night food,<br><span class="accent">big returns.</span></div>
+    <div class="hero-desc">A complete 5-year financial model for HostelBites — India's hostel-first late-night food delivery startup. 8 PM – 2 AM. Affordable. Fast. Profitable.</div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hl">Capital</div><div class="hv">₹1 L</div></div>
+      <div class="hstat"><div class="hl">Payback</div><div class="hv">~2 mo</div></div>
+      <div class="hstat"><div class="hl">Y5 Revenue</div><div class="hv">₹45 L</div></div>
+    </div>
+  </div>
+  <div>
+    <div class="card" style="border-color:var(--orange-mid)">
+      <div class="card-title">Live Unit Economics</div>
+      <div id="hero-calc">
+        <div class="slider-label"><span>Orders per day</span><span class="sv" id="hc-ord">50</span></div>
+        <input type="range" min="10" max="150" value="50" step="1" oninput="heroCalc(this.value)" style="margin-bottom:1rem">
+        <div class="grid-2" style="gap:8px">
+          <div class="metric orange"><div class="ml">Daily revenue</div><div class="mv" id="hc-rev">₹6,000</div></div>
+          <div class="metric"><div class="ml">Daily cost</div><div class="mv" id="hc-cost">₹3,500</div></div>
+          <div class="metric green"><div class="ml">Daily profit</div><div class="mv" id="hc-profit">₹2,500</div></div>
+          <div class="metric blue"><div class="ml">Monthly profit</div><div class="mv" id="hc-mon">₹49K</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(0)"><span class="tab-num">1</span>Daily Ops</button>
+    <button class="tab-btn" onclick="showTab(1)"><span class="tab-num">2</span>Unit Economics</button>
+    <button class="tab-btn" onclick="showTab(2)"><span class="tab-num">3</span>Revenue Model</button>
+    <button class="tab-btn" onclick="showTab(3)"><span class="tab-num">4</span>Cost Structure</button>
+    <button class="tab-btn" onclick="showTab(4)"><span class="tab-num">5</span>P&L Statement</button>
+    <button class="tab-btn" onclick="showTab(5)"><span class="tab-num">6</span>Cash Flow</button>
+    <button class="tab-btn" onclick="showTab(6)"><span class="tab-num">7</span>Break-Even</button>
+    <button class="tab-btn" onclick="showTab(7)"><span class="tab-num">8</span>Capital Plan</button>
+    <button class="tab-btn" onclick="showTab(8)"><span class="tab-num">9</span>Sensitivity</button>
+    <button class="tab-btn" onclick="showTab(9)"><span class="tab-num">10</span>Risk Analysis</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══ SECTION 1: DAILY OPS ══ -->
+<div class="section active" id="sec-0">
+  <div class="section-header">
+    <div class="section-title">Daily Operations</div>
+    <div class="section-sub">How HostelBites runs every night, from order to delivery</div>
+  </div>
+  <div class="flow">
+    <div class="flow-box">🧑‍🎓 Student orders<br><small style="color:var(--muted)">WhatsApp / App</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">👨‍🍳 Kitchen prepares<br><small style="color:var(--muted)">8 PM – 2 AM</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">🛵 Rider delivers<br><small style="color:var(--muted)">&lt; 30 min</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">💰 UPI / Cash<br><small style="color:var(--muted)">Collected instantly</small></div>
+  </div>
+
+  <div class="slider-section">
+    <div class="slider-label"><span>Adjust daily orders to see live impact</span><span class="sv" id="ops-ord">50 orders/day</span></div>
+    <input type="range" min="10" max="150" value="50" step="1" oninput="updateOps(this.value)">
+  </div>
+
+  <div class="grid-4">
+    <div class="metric orange"><div class="ml">Daily Revenue</div><div class="mv" id="ops-rev">₹6,000</div><div class="ms">orders × ₹120</div></div>
+    <div class="metric"><div class="ml">Daily Variable Cost</div><div class="mv" id="ops-vc">₹3,500</div><div class="ms">orders × ₹70</div></div>
+    <div class="metric green"><div class="ml">Daily Gross Profit</div><div class="mv" id="ops-gp">₹2,500</div><div class="ms">revenue − cost</div></div>
+    <div class="metric blue"><div class="ml">Monthly Net Profit</div><div class="mv" id="ops-mp">₹49,000</div><div class="ms">after fixed costs</div></div>
+  </div>
+
+  <div class="highlight" id="ops-note">
+    Example: 50 orders × ₹120 = ₹6,000 revenue. Cost = 50 × ₹70 = ₹3,500. Gross profit = ₹2,500/day. After ₹26,000 monthly fixed costs, net profit = ₹49,000/month.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Key Operational Parameters</div>
+    <table>
+      <tr><th>Parameter</th><th style="text-align:right">Value</th><th style="text-align:right">Rationale</th></tr>
+      <tr><td>Operating hours</td><td class="td-right">8 PM – 2 AM</td><td class="td-right td-label">Mess closed; peak student hunger</td></tr>
+      <tr><td>Working days/month</td><td class="td-right">30 days</td><td class="td-right td-label">365 days − holidays</td></tr>
+      <tr><td>Average order value</td><td class="td-right" style="color:var(--orange)">₹120</td><td class="td-right td-label">Affordable for students</td></tr>
+      <tr><td>Variable cost/order</td><td class="td-right">₹70</td><td class="td-right td-label">Food + packaging + fuel</td></tr>
+      <tr><td>Contribution/order</td><td class="td-right" style="color:var(--green)">₹50</td><td class="td-right td-label">₹120 − ₹70</td></tr>
+      <tr><td>Delivery radius</td><td class="td-right">1–2 km</td><td class="td-right td-label">Hostel cluster coverage</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 2: UNIT ECONOMICS ══ -->
+<div class="section" id="sec-1">
+  <div class="section-header">
+    <div class="section-title">Unit Economics</div>
+    <div class="section-sub">Profitability analysis at the level of a single order</div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Per Order Breakdown</div>
+      <table>
+        <tr><td>Selling price</td><td class="td-right" style="color:var(--orange)">+ ₹120</td></tr>
+        <tr><td class="td-label" style="padding-left:24px">Food & ingredients (50%)</td><td class="td-right td-label">− ₹35</td></tr>
+        <tr><td class="td-label" style="padding-left:24px">Packaging (10%)</td><td class="td-right td-label">− ₹7</td></tr>
+        <tr><td class="td-label" style="padding-left:24px">Delivery fuel (40%)</td><td class="td-right td-label">− ₹28</td></tr>
+        <tr class="tr-total"><td>Contribution per order</td><td class="td-right">₹50</td></tr>
+        <tr><td>Contribution margin</td><td class="td-right"><span class="pill green">41.7%</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="grid-2">
+        <div class="metric orange"><div class="ml">Selling Price</div><div class="mv">₹120</div></div>
+        <div class="metric"><div class="ml">Variable Cost</div><div class="mv">₹70</div></div>
+        <div class="metric green"><div class="ml">Contribution</div><div class="mv">₹50</div><div class="ms">per order</div></div>
+        <div class="metric blue"><div class="ml">Margin</div><div class="mv">41.7%</div></div>
+      </div>
+      <div class="highlight" style="margin-top:1rem">Every single order contributes ₹50 toward fixed costs and profit. This is the engine of the business.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Monthly P&L Summary</div>
+    <table>
+      <tr><th>Line Item</th><th style="text-align:right">Formula</th><th style="text-align:right">Amount</th></tr>
+      <tr><td>Monthly orders</td><td class="td-right td-label">50 × 30 days</td><td class="td-right">1,500</td></tr>
+      <tr><td>Monthly revenue</td><td class="td-right td-label">1,500 × ₹120</td><td class="td-right" style="color:var(--orange)">₹1,80,000</td></tr>
+      <tr><td>Variable cost</td><td class="td-right td-label">1,500 × ₹70</td><td class="td-right td-label">₹1,05,000</td></tr>
+      <tr><td>Gross profit</td><td class="td-right td-label">Revenue − VC</td><td class="td-right">₹75,000</td></tr>
+      <tr><td>Fixed costs</td><td class="td-right td-label">Rent + salaries + etc.</td><td class="td-right td-label">₹26,000</td></tr>
+      <tr class="tr-total"><td>Net Profit (Month 1)</td><td class="td-right">Gross − Fixed</td><td class="td-right">₹49,000</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 3: REVENUE MODEL ══ -->
+<div class="section" id="sec-2">
+  <div class="section-header">
+    <div class="section-title">Revenue Model</div>
+    <div class="section-sub">5-year revenue projections with growth assumptions</div>
+  </div>
+
+  <div class="year-cards">
+    <div class="ycard"><div class="yy">Year 1</div><div class="yn">50/day</div><div class="yr">₹21.6 L</div><div class="yg">Base year</div></div>
+    <div class="ycard"><div class="yy">Year 2</div><div class="yn">63/day</div><div class="yr">₹27.2 L</div><div class="yg">+25% orders</div></div>
+    <div class="ycard"><div class="yy">Year 3</div><div class="yn">75/day</div><div class="yr">₹32.4 L</div><div class="yg">+20% orders</div></div>
+    <div class="ycard"><div class="yy">Year 4</div><div class="yn">90/day</div><div class="yr">₹38.9 L</div><div class="yg">+20% orders</div></div>
+    <div class="ycard"><div class="yy">Year 5</div><div class="yn">104/day</div><div class="yr">₹44.9 L</div><div class="yg">+15% orders</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Annual Revenue Breakdown</div>
+    <table>
+      <tr><th>Metric</th><th style="text-align:right">Y1</th><th style="text-align:right">Y2</th><th style="text-align:right">Y3</th><th style="text-align:right">Y4</th><th style="text-align:right">Y5</th></tr>
+      <tr><td>Orders/day</td><td class="td-right">50</td><td class="td-right">63</td><td class="td-right">75</td><td class="td-right">90</td><td class="td-right">104</td></tr>
+      <tr><td>Growth rate</td><td class="td-right td-label">Base</td><td class="td-right"><span class="pill green">+25%</span></td><td class="td-right"><span class="pill green">+20%</span></td><td class="td-right"><span class="pill green">+20%</span></td><td class="td-right"><span class="pill green">+15%</span></td></tr>
+      <tr><td>Monthly orders</td><td class="td-right">1,500</td><td class="td-right">1,875</td><td class="td-right">2,250</td><td class="td-right">2,700</td><td class="td-right">3,105</td></tr>
+      <tr><td>Annual orders</td><td class="td-right">18,000</td><td class="td-right">22,500</td><td class="td-right">27,000</td><td class="td-right">32,400</td><td class="td-right">37,260</td></tr>
+      <tr class="tr-total"><td>Annual Revenue (₹)</td><td class="td-right">21,60,000</td><td class="td-right">27,00,000</td><td class="td-right">32,40,000</td><td class="td-right">38,88,000</td><td class="td-right">44,71,200</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Revenue Growth Chart</div>
+    <div class="bar-row"><span class="bl">Year 1</span><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div><span class="bv">₹21.6 L</span></div>
+    <div class="bar-row"><span class="bl">Year 2</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><span class="bv">₹27.0 L</span></div>
+    <div class="bar-row"><span class="bl">Year 3</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span class="bv">₹32.4 L</span></div>
+    <div class="bar-row"><span class="bl">Year 4</span><div class="bar-track"><div class="bar-fill" style="width:86%"></div></div><span class="bv">₹38.9 L</span></div>
+    <div class="bar-row"><span class="bl">Year 5</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bv">₹44.7 L</span></div>
+  </div>
+</div>
+
+<!-- ══ SECTION 4: COST STRUCTURE ══ -->
+<div class="section" id="sec-3">
+  <div class="section-header">
+    <div class="section-title">Cost Structure</div>
+    <div class="section-sub">Variable and fixed cost breakdown across 5 years</div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Variable Costs (per order)</div>
+      <table>
+        <tr><th>Component</th><th style="text-align:right">₹/order</th><th style="text-align:right">% of cost</th></tr>
+        <tr><td>Food & ingredients</td><td class="td-right">₹35</td><td class="td-right">50%</td></tr>
+        <tr><td>Packaging</td><td class="td-right">₹7</td><td class="td-right">10%</td></tr>
+        <tr><td>Delivery fuel</td><td class="td-right">₹28</td><td class="td-right">40%</td></tr>
+        <tr class="tr-total"><td>Total per order</td><td class="td-right">₹70</td><td class="td-right">100%</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Fixed Costs (monthly)</div>
+      <table>
+        <tr><th>Item</th><th style="text-align:right">₹/month</th></tr>
+        <tr><td>Rent (kitchen/storage)</td><td class="td-right">₹8,000</td></tr>
+        <tr><td>Salaries (2 delivery boys)</td><td class="td-right">₹12,000</td></tr>
+        <tr><td>Marketing & promotions</td><td class="td-right">₹3,000</td></tr>
+        <tr><td>Utilities</td><td class="td-right">₹2,000</td></tr>
+        <tr><td>Miscellaneous</td><td class="td-right">₹1,000</td></tr>
+        <tr class="tr-total"><td>Total fixed/month</td><td class="td-right">₹26,000</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">5-Year Total Cost Projection (₹)</div>
+    <table>
+      <tr><th>Cost Type</th><th style="text-align:right">Y1</th><th style="text-align:right">Y2</th><th style="text-align:right">Y3</th><th style="text-align:right">Y4</th><th style="text-align:right">Y5</th></tr>
+      <tr><td>Variable Cost</td><td class="td-right">12,60,000</td><td class="td-right">15,75,000</td><td class="td-right">18,90,000</td><td class="td-right">22,68,000</td><td class="td-right">26,08,200</td></tr>
+      <tr><td>Fixed Cost</td><td class="td-right">3,12,000</td><td class="td-right">3,27,600</td><td class="td-right">3,43,980</td><td class="td-right">3,61,179</td><td class="td-right">3,79,238</td></tr>
+      <tr class="tr-total"><td>Total Costs</td><td class="td-right">15,72,000</td><td class="td-right">19,02,600</td><td class="td-right">22,33,980</td><td class="td-right">26,29,179</td><td class="td-right">29,87,438</td></tr>
+    </table>
+    <div style="margin-top:10px;font-size:12px;color:var(--muted)">Note: Fixed costs grow at 5% inflation per year. Variable costs scale with order volume.</div>
+  </div>
+</div>
+
+<!-- ══ SECTION 5: P&L ══ -->
+<div class="section" id="sec-4">
+  <div class="section-header">
+    <div class="section-title">Profit & Loss Statement</div>
+    <div class="section-sub">5-year income statement showing path to profitability</div>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>P&L Item</th><th style="text-align:right">Year 1</th><th style="text-align:right">Year 2</th><th style="text-align:right">Year 3</th><th style="text-align:right">Year 4</th><th style="text-align:right">Year 5</th></tr>
+      <tr><td colspan="6" style="padding:8px 14px;background:var(--surface2);font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">Revenue</td></tr>
+      <tr><td>Total Revenue</td><td class="td-right" style="color:var(--orange)">21,60,000</td><td class="td-right" style="color:var(--orange)">27,00,000</td><td class="td-right" style="color:var(--orange)">32,40,000</td><td class="td-right" style="color:var(--orange)">38,88,000</td><td class="td-right" style="color:var(--orange)">44,71,200</td></tr>
+      <tr><td colspan="6" style="padding:8px 14px;background:var(--surface2);font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">Costs</td></tr>
+      <tr><td class="td-label" style="padding-left:24px">Variable Costs</td><td class="td-right td-label">12,60,000</td><td class="td-right td-label">15,75,000</td><td class="td-right td-label">18,90,000</td><td class="td-right td-label">22,68,000</td><td class="td-right td-label">26,08,200</td></tr>
+      <tr><td class="td-label" style="padding-left:24px">Fixed Costs</td><td class="td-right td-label">3,12,000</td><td class="td-right td-label">3,27,600</td><td class="td-right td-label">3,43,980</td><td class="td-right td-label">3,61,179</td><td class="td-right td-label">3,79,238</td></tr>
+      <tr><td>Total Costs</td><td class="td-right">15,72,000</td><td class="td-right">19,02,600</td><td class="td-right">22,33,980</td><td class="td-right">26,29,179</td><td class="td-right">29,87,438</td></tr>
+      <tr><td colspan="6" style="padding:8px 14px;background:var(--surface2);font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">Profitability</td></tr>
+      <tr><td>EBITDA</td><td class="td-right">5,88,000</td><td class="td-right">7,97,400</td><td class="td-right">10,06,020</td><td class="td-right">12,58,821</td><td class="td-right">14,83,762</td></tr>
+      <tr><td class="td-label" style="padding-left:24px">EBITDA Margin</td><td class="td-right td-label">27.2%</td><td class="td-right td-label">29.5%</td><td class="td-right td-label">31.1%</td><td class="td-right td-label">32.4%</td><td class="td-right td-label">33.2%</td></tr>
+      <tr><td class="td-label" style="padding-left:24px">Depreciation</td><td class="td-right td-label">10,000</td><td class="td-right td-label">10,000</td><td class="td-right td-label">10,000</td><td class="td-right td-label">10,000</td><td class="td-right td-label">10,000</td></tr>
+      <tr class="tr-total"><td>Net Profit</td><td class="td-right">5,78,000</td><td class="td-right">7,87,400</td><td class="td-right">9,96,020</td><td class="td-right">12,48,821</td><td class="td-right">14,73,762</td></tr>
+      <tr><td>Net Profit Margin</td><td class="td-right"><span class="pill green">26.8%</span></td><td class="td-right"><span class="pill green">29.2%</span></td><td class="td-right"><span class="pill green">30.7%</span></td><td class="td-right"><span class="pill green">32.1%</span></td><td class="td-right"><span class="pill green">33.0%</span></td></tr>
+      <tr><td>Cumulative Profit</td><td class="td-right" style="color:var(--blue)">5,78,000</td><td class="td-right" style="color:var(--blue)">13,65,400</td><td class="td-right" style="color:var(--blue)">23,61,420</td><td class="td-right" style="color:var(--blue)">36,10,241</td><td class="td-right" style="color:var(--blue)">50,84,003</td></tr>
+    </table>
+  </div>
+  <div class="highlight">Margins improve every year as fixed costs stay nearly flat while revenue grows. By Year 5, HostelBites earns ₹14.7 L net profit annually — a 14.7× return on the original ₹1 L investment.</div>
+</div>
+
+<!-- ══ SECTION 6: CASH FLOW ══ -->
+<div class="section" id="sec-5">
+  <div class="section-header">
+    <div class="section-title">Cash Flow Statement</div>
+    <div class="section-sub">Tracking actual cash in and out of the business</div>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>Cash Flow Item</th><th style="text-align:right">Year 1</th><th style="text-align:right">Year 2</th><th style="text-align:right">Year 3</th><th style="text-align:right">Year 4</th><th style="text-align:right">Year 5</th></tr>
+      <tr><td colspan="6" style="padding:8px 14px;background:var(--surface2);font-size:11px;font-weight:600;color:var(--green);letter-spacing:.5px;text-transform:uppercase">Operating Inflows</td></tr>
+      <tr><td>Revenue collected</td><td class="td-right" style="color:var(--green)">21,60,000</td><td class="td-right" style="color:var(--green)">27,00,000</td><td class="td-right" style="color:var(--green)">32,40,000</td><td class="td-right" style="color:var(--green)">38,88,000</td><td class="td-right" style="color:var(--green)">44,71,200</td></tr>
+      <tr><td colspan="6" style="padding:8px 14px;background:var(--surface2);font-size:11px;font-weight:600;color:var(--red);letter-spacing:.5px;text-transform:uppercase">Operating Outflows</td></tr>
+      <tr><td class="td-label" style="padding-left:24px">Variable costs paid</td><td class="td-right td-label">12,60,000</td><td class="td-right td-label">15,75,000</td><td class="td-right td-label">18,90,000</td><td class="td-right td-label">22,68,000</td><td class="td-right td-label">26,08,200</td></tr>
+      <tr><td class="td-label" style="padding-left:24px">Fixed costs paid</td><td class="td-right td-label">3,12,000</td><td class="td-right td-label">3,27,600</td><td class="td-right td-label">3,43,980</td><td class="td-right td-label">3,61,179</td><td class="td-right td-label">3,79,238</td></tr>
+      <tr><td>Operating Net Cash</td><td class="td-right">5,88,000</td><td class="td-right">7,97,400</td><td class="td-right">10,06,020</td><td class="td-right">12,58,821</td><td class="td-right">14,83,762</td></tr>
+      <tr><td colspan="6" style="padding:8px 14px;background:var(--surface2);font-size:11px;font-weight:600;color:var(--amber);letter-spacing:.5px;text-transform:uppercase">Investing Activities</td></tr>
+      <tr><td>Equipment purchase</td><td class="td-right td-label">(70,000)</td><td class="td-right td-label">—</td><td class="td-right td-label">—</td><td class="td-right td-label">—</td><td class="td-right td-label">—</td></tr>
+      <tr><td colspan="6" style="padding:8px 14px;background:var(--surface2);font-size:11px;font-weight:600;color:var(--blue);letter-spacing:.5px;text-transform:uppercase">Financing Activities</td></tr>
+      <tr><td>Equity capital raised</td><td class="td-right" style="color:var(--blue)">1,00,000</td><td class="td-right td-label">—</td><td class="td-right td-label">—</td><td class="td-right td-label">—</td><td class="td-right td-label">—</td></tr>
+      <tr class="tr-total"><td>Net Cash Flow</td><td class="td-right">6,18,000</td><td class="td-right">7,97,400</td><td class="td-right">10,06,020</td><td class="td-right">12,58,821</td><td class="td-right">14,83,762</td></tr>
+      <tr><td>Opening Cash</td><td class="td-right td-label">0</td><td class="td-right td-label">6,18,000</td><td class="td-right td-label">14,15,400</td><td class="td-right td-label">24,21,420</td><td class="td-right td-label">36,80,241</td></tr>
+      <tr><td style="color:var(--orange);font-weight:500">Closing Cash Balance</td><td class="td-right" style="color:var(--orange)">6,18,000</td><td class="td-right" style="color:var(--orange)">14,15,400</td><td class="td-right" style="color:var(--orange)">24,21,420</td><td class="td-right" style="color:var(--orange)">36,80,241</td><td class="td-right" style="color:var(--orange)">51,64,003</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 7: BREAK-EVEN ══ -->
+<div class="section" id="sec-6">
+  <div class="section-header">
+    <div class="section-title">Break-Even Analysis</div>
+    <div class="section-sub">How many orders needed to cover all costs</div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1rem">
+    <div class="slider-section">
+      <div class="slider-label"><span>Monthly Fixed Cost (₹)</span><span class="sv" id="be-fc-out">₹26,000</span></div>
+      <input type="range" min="10000" max="60000" value="26000" step="1000" oninput="updateBE()">
+    </div>
+    <div class="slider-section">
+      <div class="slider-label"><span>Contribution per Order (₹)</span><span class="sv" id="be-co-out">₹50</span></div>
+      <input type="range" min="20" max="80" value="50" step="1" oninput="updateBE()">
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="metric orange"><div class="ml">B/E Orders/Month</div><div class="mv" id="be-month">520</div><div class="ms">fixed ÷ contribution</div></div>
+    <div class="metric"><div class="ml">B/E Orders/Day</div><div class="mv" id="be-day">17.3</div><div class="ms">monthly ÷ 30</div></div>
+    <div class="metric green"><div class="ml">You Start At</div><div class="mv">50/day</div><div class="ms">2.9× above B/E</div></div>
+    <div class="metric blue"><div class="ml">Safety Margin</div><div class="mv" id="be-safe">2.9×</div><div class="ms">buffer above B/E</div></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <div class="card-title">Visual: Break-Even vs Actual Orders</div>
+    <div style="position:relative;padding-bottom:2.5rem">
+      <div style="display:flex;align-items:flex-end;gap:8px;height:160px;padding:0 8px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+          <div style="font-size:10px;color:var(--muted)">B/E needed</div>
+          <div id="be-bar-needed" style="width:100%;border-radius:4px 4px 0 0;background:var(--red-dim);border:1px solid var(--red);border-bottom:none;transition:height .5s;height:55%"></div>
+          <div style="font-size:11px;font-weight:600;color:var(--red)" id="be-bar-needed-lbl">17/day</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+          <div style="font-size:10px;color:var(--muted)">You start</div>
+          <div style="width:100%;border-radius:4px 4px 0 0;background:var(--orange);height:100%"></div>
+          <div style="font-size:11px;font-weight:600;color:var(--orange)">50/day</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+          <div style="font-size:10px;color:var(--muted)">Year 3</div>
+          <div style="width:100%;border-radius:4px 4px 0 0;background:var(--green);height:150%"></div>
+          <div style="font-size:11px;font-weight:600;color:var(--green)">75/day</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Investment Payback</div>
+    <table>
+      <tr><th>Item</th><th style="text-align:right">Value</th></tr>
+      <tr><td>Total investment</td><td class="td-right">₹1,00,000</td></tr>
+      <tr><td>Monthly net profit (Year 1)</td><td class="td-right" style="color:var(--green)">₹49,000</td></tr>
+      <tr class="tr-total"><td>Payback period</td><td class="td-right">~2 months</td></tr>
+    </table>
+  </div>
+  <div class="highlight">Formula: Break-Even = ₹26,000 ÷ ₹50 = 520 orders/month = 17 orders/day. You start at 50/day — almost 3× above break-even from Day 1.</div>
+</div>
+
+<!-- ══ SECTION 8: CAPITAL ══ -->
+<div class="section" id="sec-7">
+  <div class="section-header">
+    <div class="section-title">Capital Requirement & Plan</div>
+    <div class="section-sub">How the initial ₹1,00,000 is deployed — 100% equity funded</div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Deployment of ₹1,00,000</div>
+      <ul class="cap-legend">
+        <li><div class="cap-dot" style="background:#60a5fa"></div><span class="cap-name">Kitchen equipment & setup</span><span class="cap-val">₹40,000</span><span class="cap-pct">40%</span></li>
+        <li><div class="cap-dot" style="background:#22c55e"></div><span class="cap-name">Delivery bikes (2 × ₹15K)</span><span class="cap-val">₹30,000</span><span class="cap-pct">30%</span></li>
+        <li><div class="cap-dot" style="background:#f59e0b"></div><span class="cap-name">Packaging & initial stock</span><span class="cap-val">₹10,000</span><span class="cap-pct">10%</span></li>
+        <li><div class="cap-dot" style="background:#ff6b35"></div><span class="cap-name">Marketing launch</span><span class="cap-val">₹10,000</span><span class="cap-pct">10%</span></li>
+        <li><div class="cap-dot" style="background:#8b8f9a"></div><span class="cap-name">Working capital buffer</span><span class="cap-val">₹10,000</span><span class="cap-pct">10%</span></li>
+      </ul>
+    </div>
+    <div>
+      <canvas id="capChart" width="260" height="260" style="max-width:260px;margin:0 auto;display:block"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Funding Structure</div>
+    <table>
+      <tr><th>Parameter</th><th style="text-align:right">Detail</th></tr>
+      <tr><td>Funding type</td><td class="td-right"><span class="pill green">100% Equity</span></td></tr>
+      <tr><td>Debt / loans</td><td class="td-right"><span class="pill blue">Zero</span></td></tr>
+      <tr><td>Interest expense</td><td class="td-right"><span class="pill blue">₹0</span></td></tr>
+      <tr><td>Source</td><td class="td-right">Founders' personal savings</td></tr>
+      <tr><td>Payback method</td><td class="td-right">Retained profits reinvested</td></tr>
+      <tr class="tr-total"><td>ROI (Year 5)</td><td class="td-right" style="color:var(--green)">50.8× original investment</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══ SECTION 9: SENSITIVITY ══ -->
+<div class="section" id="sec-8">
+  <div class="section-header">
+    <div class="section-title">Sensitivity Analysis</div>
+    <div class="section-sub">What happens if key assumptions change — Year 1 scenarios</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Scenario A — Order Volume Sensitivity (±20%)</div>
+    <table>
+      <tr><th>Metric</th><th style="text-align:right"><span class="pill red">Bear −20%</span></th><th style="text-align:right"><span class="pill blue">Base</span></th><th style="text-align:right"><span class="pill green">Bull +20%</span></th></tr>
+      <tr><td>Daily orders</td><td class="td-right" style="color:var(--red)">40</td><td class="td-right">50</td><td class="td-right" style="color:var(--green)">60</td></tr>
+      <tr><td>Annual orders</td><td class="td-right" style="color:var(--red)">14,400</td><td class="td-right">18,000</td><td class="td-right" style="color:var(--green)">21,600</td></tr>
+      <tr><td>Annual revenue</td><td class="td-right" style="color:var(--red)">17,28,000</td><td class="td-right">21,60,000</td><td class="td-right" style="color:var(--green)">25,92,000</td></tr>
+      <tr><td>Variable cost</td><td class="td-right td-label">10,08,000</td><td class="td-right td-label">12,60,000</td><td class="td-right td-label">15,12,000</td></tr>
+      <tr><td>Fixed cost</td><td class="td-right td-label">3,12,000</td><td class="td-right td-label">3,12,000</td><td class="td-right td-label">3,12,000</td></tr>
+      <tr class="tr-total"><td>Net Profit</td><td class="td-right" style="color:var(--amber)">3,98,000</td><td class="td-right" style="color:var(--green)">5,78,000</td><td class="td-right" style="color:var(--green)">7,58,000</td></tr>
+      <tr><td>Net Margin</td><td class="td-right"><span class="pill amber">23%</span></td><td class="td-right"><span class="pill green">26.8%</span></td><td class="td-right"><span class="pill green">29.2%</span></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title">Scenario B — Price Sensitivity (₹100 / ₹120 / ₹140)</div>
+    <table>
+      <tr><th>Metric</th><th style="text-align:right"><span class="pill red">₹100 price</span></th><th style="text-align:right"><span class="pill blue">₹120 base</span></th><th style="text-align:right"><span class="pill green">₹140 price</span></th></tr>
+      <tr><td>Annual revenue</td><td class="td-right" style="color:var(--red)">18,00,000</td><td class="td-right">21,60,000</td><td class="td-right" style="color:var(--green)">25,20,000</td></tr>
+      <tr><td>Contribution/order</td><td class="td-right td-label">₹30</td><td class="td-right td-label">₹50</td><td class="td-right td-label">₹70</td></tr>
+      <tr class="tr-total"><td>Net Profit</td><td class="td-right" style="color:var(--amber)">1,28,000</td><td class="td-right" style="color:var(--green)">5,78,000</td><td class="td-right" style="color:var(--green)">10,28,000</td></tr>
+      <tr><td>Net Margin</td><td class="td-right"><span class="pill amber">7.1%</span></td><td class="td-right"><span class="pill green">26.8%</span></td><td class="td-right"><span class="pill green">40.8%</span></td></tr>
+    </table>
+  </div>
+  <div class="highlight">Key takeaway: Even in the worst case (40 orders/day, ₹100 price), HostelBites remains profitable. The model is resilient. Break-even is at just 17 orders/day.</div>
+</div>
+
+<!-- ══ SECTION 10: RISKS ══ -->
+<div class="section" id="sec-9">
+  <div class="section-header">
+    <div class="section-title">Risk Analysis</div>
+    <div class="section-sub">Key risks and practical mitigation strategies</div>
+  </div>
+  <div class="risk red">
+    <div class="rt">Low demand — orders fall below break-even (17/day)</div>
+    <p>Probability: Medium. Impact: High. Mitigation: Pre-launch WhatsApp campaign in hostels, free first order promo, tie-up with hostel wardens, exam-season push notifications. Even at 30 orders/day (the worst realistic scenario), the business stays profitable.</p>
+  </div>
+  <div class="risk amber">
+    <div class="rt">High cost — raw material or fuel prices rise</div>
+    <p>Probability: Low-Medium. Impact: Medium. Mitigation: Monthly supplier contracts at fixed rates, seasonal menu rotation, bulk purchase discounts. A 10% cost rise only reduces margins from 41.7% to ~35% — still healthy.</p>
+  </div>
+  <div class="risk amber">
+    <div class="rt">Competition — another late-night delivery startup enters</div>
+    <p>Probability: Low. Impact: Medium. Mitigation: First-mover advantage, established student trust, focus on speed (&lt;25 min) and consistency. Switching cost for students is low — brand loyalty and pricing are key differentiators.</p>
+  </div>
+  <div class="risk red">
+    <div class="rt">Operational failure — bike breakdown, staff absent</div>
+    <p>Probability: Low-Medium. Impact: Medium. Mitigation: Maintain 1 backup bike arrangement with local mechanic. Cross-train owner as emergency rider. ₹1,000/month contingency in fixed costs covers minor incidents.</p>
+  </div>
+  <div class="risk green">
+    <div class="rt">Upside opportunity — viral word of mouth exceeds 50 orders/day</div>
+    <p>Probability: Medium-High (especially during exam season). Impact: Very Positive. Plan: Scale kitchen capacity with a second cook. Add delivery partner. Orders from 50 → 80/day increases net profit by ~₹40,000/month with near-zero additional fixed cost.</p>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <div class="card-title">Risk Summary Matrix</div>
+    <table>
+      <tr><th>Risk</th><th style="text-align:right">Probability</th><th style="text-align:right">Impact</th><th style="text-align:right">Status</th></tr>
+      <tr><td>Low demand</td><td class="td-right">Medium</td><td class="td-right">High</td><td class="td-right"><span class="pill amber">Mitigated</span></td></tr>
+      <tr><td>Cost inflation</td><td class="td-right">Low</td><td class="td-right">Medium</td><td class="td-right"><span class="pill green">Managed</span></td></tr>
+      <tr><td>Competition</td><td class="td-right">Low</td><td class="td-right">Medium</td><td class="td-right"><span class="pill green">Managed</span></td></tr>
+      <tr><td>Operations</td><td class="td-right">Low</td><td class="td-right">Medium</td><td class="td-right"><span class="pill green">Managed</span></td></tr>
+      <tr><td>Viral upside</td><td class="td-right">Medium-High</td><td class="td-right">Very Positive</td><td class="td-right"><span class="pill blue">Opportunity</span></td></tr>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <strong style="color:var(--text)">HostelBites Financial Model</strong> &nbsp;·&nbsp; 5-Year Projection FY2025–29 &nbsp;·&nbsp; 100% Equity Funded &nbsp;·&nbsp; All figures in ₹ &nbsp;·&nbsp; Built for academic presentation
+</footer>
+
+<script>
+// ── Tab navigation
+function showTab(i){
+  document.querySelectorAll('.section').forEach((s,j)=>s.classList.toggle('active',i===j))
+  document.querySelectorAll('.tab-btn').forEach((b,j)=>b.classList.toggle('active',i===j))
+  window.scrollTo({top:document.querySelector('.tabs-wrap').offsetTop-10,behavior:'smooth'})
+}
+
+// ── Number formatters
+function inr(n){
+  if(Math.abs(n)>=100000) return '₹'+Math.round(n/100000*10)/10+' L'
+  return '₹'+Math.round(n).toLocaleString('en-IN')
+}
+function inrFull(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+
+// ── Hero calculator
+function heroCalc(v){
+  v=parseInt(v)
+  document.getElementById('hc-ord').textContent=v
+  const rev=v*120,cost=v*70,gp=rev-cost,mp=Math.max(0,(gp*30)-26000)
+  document.getElementById('hc-rev').textContent=inr(rev)
+  document.getElementById('hc-cost').textContent=inr(cost)
+  document.getElementById('hc-profit').textContent=inr(gp)
+  document.getElementById('hc-mon').textContent=inr(mp)
+}
+
+// ── Ops calculator
+function updateOps(v){
+  v=parseInt(v)
+  document.getElementById('ops-ord').textContent=v+' orders/day'
+  const rev=v*120,vc=v*70,gp=rev-vc,mp=(gp*30)-26000
+  document.getElementById('ops-rev').textContent=inrFull(rev)
+  document.getElementById('ops-vc').textContent=inrFull(vc)
+  document.getElementById('ops-gp').textContent=inrFull(gp)
+  document.getElementById('ops-mp').textContent=inrFull(Math.max(0,mp))
+  document.getElementById('ops-note').textContent=
+    `Example: ${v} orders × ₹120 = ${inrFull(rev)} revenue. Cost = ${v} × ₹70 = ${inrFull(vc)}. Gross profit = ${inrFull(gp)}/day. After ₹26,000 monthly fixed costs, net = ${inrFull(Math.max(0,mp))}/month.`
+}
+
+// ── Break-even calculator
+let beFC=26000,beCO=50
+function updateBE(){
+  const fcEl=document.querySelectorAll('input[type=range]')
+  // find the two sliders in the break-even section
+  const sec=document.getElementById('sec-6')
+  const sliders=sec.querySelectorAll('input[type=range]')
+  beFC=parseInt(sliders[0].value)
+  beCO=parseInt(sliders[1].value)
+  document.getElementById('be-fc-out').textContent=inrFull(beFC)
+  document.getElementById('be-co-out').textContent='₹'+beCO
+  const beM=beFC/beCO, beD=beM/30, safe=50/beD
+  document.getElementById('be-month').textContent=Math.ceil(beM).toLocaleString('en-IN')
+  document.getElementById('be-day').textContent=beD.toFixed(1)
+  document.getElementById('be-safe').textContent=safe.toFixed(1)+'×'
+  // update bar
+  const pct=Math.min(95,(beD/50)*100)
+  document.getElementById('be-bar-needed').style.height=pct+'%'
+  document.getElementById('be-bar-needed-lbl').textContent=Math.ceil(beD)+'/day'
+}
+
+// ── Donut chart (capital)
+window.addEventListener('load',()=>{
+  const canvas=document.getElementById('capChart')
+  if(!canvas)return
+  const ctx=canvas.getContext('2d')
+  const data=[40,30,10,10,10]
+  const colors=['#60a5fa','#22c55e','#f59e0b','#ff6b35','#555']
+  const labels=['Equipment','Bikes','Stock','Marketing','Buffer']
+  const total=data.reduce((a,b)=>a+b,0)
+  let start=-Math.PI/2
+  const cx=130,cy=130,r=100,ri=60
+  ctx.clearRect(0,0,260,260)
+  data.forEach((d,i)=>{
+    const angle=(d/total)*Math.PI*2
+    ctx.beginPath()
+    ctx.moveTo(cx,cy)
+    ctx.arc(cx,cy,r,start,start+angle)
+    ctx.closePath()
+    ctx.fillStyle=colors[i]
+    ctx.fill()
+    ctx.strokeStyle='#0e0f11'
+    ctx.lineWidth=2
+    ctx.stroke()
+    start+=angle
+  })
+  // inner circle
+  ctx.beginPath()
+  ctx.arc(cx,cy,ri,0,Math.PI*2)
+  ctx.fillStyle='#16181c'
+  ctx.fill()
+  // center text
+  ctx.fillStyle='#ff6b35'
+  ctx.font='700 18px Syne,sans-serif'
+  ctx.textAlign='center'
+  ctx.textBaseline='middle'
+  ctx.fillText('₹1 L',cx,cy-8)
+  ctx.fillStyle='#8b8f9a'
+  ctx.font='400 11px DM Sans,sans-serif'
+  ctx.fillText('Total Capital',cx,cy+10)
+})
+</script>
+</body>
+</html>
